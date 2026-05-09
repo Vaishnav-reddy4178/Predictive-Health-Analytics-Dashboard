@@ -1,0 +1,43 @@
+======================================================
+DATA PREPROCESSING LOGIC (RapidMiner Workflow)
+======================================================
+
+Since RapidMiner provides a visual drag-and-drop interface, this file serves as the logical "source code" representation of the data transformation pipeline built for the Predictive Health Analytics Dashboard.
+
+### Step 1: Data Ingestion
+- Node Used: `Read CSV`
+- Action: Imported the raw datasets for Cancer and Heart Attack patient records.
+
+### Step 2: Handling Missing Values
+- Node Used: `Replace Missing Values`
+- Action: 
+  - For continuous variables (e.g., Age, Blood Pressure, Cholesterol), missing values were replaced with the 'Average' (Mean) of the attribute.
+  - For categorical variables (e.g., Gender, Smoker Status), missing values were replaced with the 'Mode' (most frequent value).
+
+### Step 3: Data Normalization
+- Node Used: `Normalize`
+- Action: Applied Z-transformation (Standardization) to continuous variables to ensure all features contribute equally to the visual analysis and avoid bias toward larger scales.
+
+### Step 4: Attribute Selection
+- Node Used: `Select Attributes`
+- Action: Filtered out redundant or irrelevant columns (e.g., Patient ID, Names) to streamline the dataset for Power BI visualization.
+
+### Step 5: Data Export
+- Node Used: `Write CSV`
+- Action: Exported the cleaned, normalized, and transformed dataset into a new CSV file to be imported into Power BI for dashboard creation.
+
+======================================================
+POWER BI VISUALIZATION LOGIC
+======================================================
+
+- Imported the cleaned dataset from RapidMiner.
+- Created DAX (Data Analysis Expressions) measures for:
+  - Total Patient Count
+  - Average Risk Score
+  - Heart Attack Occurrence Rate
+  - Cancer Diagnosis Distribution
+- Built interactive visualizations:
+  - Pie Charts for demographic distribution.
+  - Bar Charts for risk factor analysis (e.g., smoking vs non-smoking).
+  - Line Charts for age-related trends.
+  - Slicers for filtering data by Gender, Age Group, and Pre-existing Conditions.
